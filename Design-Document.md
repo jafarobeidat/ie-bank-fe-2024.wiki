@@ -16,7 +16,8 @@ The successful development of the enhanced bank account management system depend
 ### Constraints
 The main constraints of the account management system are:
 * The system must comply with banking industry regulations and security standards, including data privacy laws such as **GDPR** for the storage and handling of customer information.
-* The front-end of the web application is built using **Vue.js** (a JavaScript framework), and the back-end uses **Python APIs**. To ensure consistency and seamless integration, all new features should be developed using these same technologies.## General System Description
+* The front-end of the web application is built using **Vue.js** (a JavaScript framework), and the back-end uses **Python APIs**. To ensure consistency and seamless integration, all new features should be developed using these same technologies.
+## General System Description
 ### System Context
 ### Infrastructure Architecture Design
 ### Environments Design 
