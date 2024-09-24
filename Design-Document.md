@@ -14,8 +14,9 @@ Hence, the primary objectives of this software project include:
 The successful development of the enhanced bank account management system depends on the key assumption that the **existing IT infrastructure** at IE Bank Corp. will remain **stable and accessible**, allowing for the continuation of previous work. Any changes to this assumption, such as existing code containing errors or being poorly written, could significantly impact the project's outcomes and requirements.
 
 ### Constraints
-
-## General System Description
+The main constraints of the account management system are:
+* The system must comply with banking industry regulations and security standards, including data privacy laws such as **GDPR** for the storage and handling of customer information.
+* The front-end of the web application is built using **Vue.js** (a JavaScript framework), and the back-end uses **Python APIs**. To ensure consistency and seamless integration, all new features should be developed using these same technologies.## General System Description
 ### System Context
 ### Infrastructure Architecture Design
 ### Environments Design 
