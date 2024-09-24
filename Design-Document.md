@@ -11,6 +11,8 @@ Hence, the primary objectives of this software project include:
 
 ## Assumptions and Constraints
 ### Assumptions
+The successful development of the enhanced bank account management system depends on the key assumption that the **existing IT infrastructure** at IE Bank Corp. will remain **stable and accessible**, allowing for the continuation of previous work. Any changes to this assumption, such as existing code containing errors or being poorly written, could significantly impact the project's outcomes and requirements.
+
 ### Constraints
 
 ## General System Description
