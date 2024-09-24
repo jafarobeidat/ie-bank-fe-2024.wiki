@@ -19,6 +19,11 @@ The main constraints of the account management system are:
 * The front-end of the web application is built using **Vue.js** (a JavaScript framework), and the back-end uses **Python APIs**. To ensure consistency and seamless integration, all new features should be developed using these same technologies.
 ## General System Description
 ### System Context
+The IE Bank Account Management System allows users to manage their bank accounts through a web interface. It consists of a frontend (IE Bank Website), a backend (IE Bank API), and a database for storing account information (IE Bank Database - PostgreSQL).
+
+* The IE Bank Website is the part of the system users see, allowing them to access and interact with the web application.
+* The backend consists of what is running on behind the scenes, when the user presses a button on the interface or makes any interaction, the backend will respond by calling the API (Application Programming Interface) whenever an operation needs to be performed on the database. 
+
 ### Infrastructure Architecture Design
 ### Environments Design 
 ### Release Strategy
