@@ -1,4 +1,13 @@
 ## Introduction 
+The management of IE Bank Corp. has decided to enhance the bank account management system to improve functionality and user experience. The previous IT team initiated this project, and the new team is tasked with completing the remaining work to meet the bank's and its customers' needs.
+
+The Key Features of the project:
+* The web application will display a home page upon opening the root URL of the current website, providing users with easy navigation.
+* The application will allow users to add a new field for bank account data, specifically for the country, enabling users to submit the account country when creating a new account.
+
+Hence, the primary objectives of this software project include:
+* Implementing a functional home page for the web application.
+* Integrating a new field for account country submission during account creation.
 
 ## Assumptions and Constraints
 ### Assumptions
