@@ -25,6 +25,7 @@ The IE Bank Account Management System allows users to manage their bank accounts
 * The backend consists of what is running on behind the scenes, when the user presses a button on the interface or makes any interaction, the backend will respond by calling the API (Application Programming Interface) whenever an operation needs to be performed on the database. 
 
 ### Infrastructure Architecture Design
+
 ### Environments Design 
 ### Release Strategy
 
