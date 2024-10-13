@@ -82,6 +82,7 @@ To ensure the bank web app operates smoothly, several system maintenance and sup
 
 ## Software Modelling 
 ### Use Case and Sequential Model
+![Use case & Sequential Model Diagram](https://github.com/jafarobeidat/ie-bank-fe-2024/blob/main/Use%20Case%20%26%20Sequential%20Model.png)
 ### Entity Relationship Diagram
 ### Data Flow Diagram
 
