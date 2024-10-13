@@ -25,8 +25,11 @@ The IE Bank Account Management System allows users to manage their bank accounts
 * The backend consists of what is running on behind the scenes, when the user presses a button on the interface or makes any interaction, the backend will respond by calling the API (Application Programming Interface) whenever an operation needs to be performed on the database. 
 
 ### Infrastructure Architecture Design
-
-### Environments Design 
+![](https://github.com/jafarobeidat/ie-bank-fe-2024/blob/main/Infrastructue%20Architecture%20Design%20Diagram.png)
+### Environments Design
+As for the environments of this project, three main environments were created: local, development, and UAT (user acceptance testing). The **local** environment is what is mainly used at the very early stages of development when developers are writing the first drafts of the code and testing it on their local machines. Once the code is stable, it moves to the **development** environment, where further integration and testing occur with a more realistic setup. Finally, the **UAT** environment is used for end-user testing to ensure that the application meets the requirements before it's deployed to production. Each environment plays a crucial role in the development lifecycle, ensuring quality and stability at different stages. 
+As of Monday, the 14th of October 2024, the web application will be developed for the UAT environment. After that, users’ feedback will be reviewed to introduce new features, fix bugs, or proceed to deploy to the production environment.  
+ 
 ### Release Strategy
 
 ## Functional Requirements 
