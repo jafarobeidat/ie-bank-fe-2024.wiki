@@ -84,6 +84,11 @@ To ensure the bank web app operates smoothly, several system maintenance and sup
 ### Use Case and Sequential Model
 ![Use case & Sequential Model Diagram](https://github.com/jafarobeidat/ie-bank-fe-2024/blob/main/Use%20Case%20%26%20Sequential%20Model.png)
 ### Entity Relationship Diagram
+![ERD](https://github.com/jafarobeidat/ie-bank-fe-2024/blob/main/ERD.png)
+As per this milestone (Monday October 14th, 2024) the features of our web app do not require more than one main table, the accounts table. As per the ERD above, our accounts table has six fields which are described in the following data dictionary: <br>
+
+<br>
+We can create a Countries table (Country_Id & Counrty), but it would be redundant at this phase, could be reviewed in upcoming phases. For now, we will only have one table without any relationships.
 ### Data Flow Diagram
 
 ## Software Quality Assurance (SQA) Requirements 
