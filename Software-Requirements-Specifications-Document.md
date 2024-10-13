@@ -31,16 +31,54 @@ As for the environments of this project, three main environments were created: l
 As of Monday, the 14th of October 2024, the web application will be developed for the UAT environment. After that, users’ feedback will be reviewed to introduce new features, fix bugs, or proceed to deploy to the production environment.  
  
 ### Release Strategy
+The release strategy follows a structured approach across the three environments mentioned before: **local**, development, and UAT. In the local environment, developers test code using local servers and configuration files, ensuring everything works, before pushing it to development.
+
+Deployment is moving the runnable files/packages into an environment where the public can see/make use of. The deployment to both the **development **and the **UAT** environments was automated using GitHub actions which utilize workflows, these are like pipelines and are defined by one or more jobs, defined by one or more steps (which are run in order). Runners are machines that execute jobs in a GitHub Actions Workflow, they run the workflows (not code) when they’re triggered. 
+
+The **development **environment uses automated CI/CD pipelines to build, test, and deploy code, utilizing Azure App Service and PostgreSQL for a fully integrated setup. Once stable, the code is deployed to **UAT**, where stakeholders perform user acceptance testing in a production-like environment. Each stage ensures quality and stability, with continuous monitoring and error tracking using Application Insights.
 
 ## Functional Requirements 
+•	Create account: Users can open the web app, click on the “Create Account” button, and enter the account details: (a) name, (b) currency, and (c) country (newly added).<br>
+•	Retrieve all accounts: Users can retrieve a list of all accounts, including their details (account number, status, country, etc.).<br>
+•	Retrieve account by ID: Users can retrieve the details of a specific account using the account number.<br>
+•	Check currency support: Users can check which currencies each account supports (e.g., Euro, USD) on the webpage.<br>
+•	Account Balance Inquiry: Users can check the current balance of an account.<br>
+•	Check account status: Users can check the current status (active/inactive) of an account (available on the webpage).<br>
+•	Make deposits: Users can deposit funds into an account, which increases the account balance.<br>
+•	Withdraw funds: Users can withdraw funds from an account, which decreases the account balance.<br>
+•	Make transfers: Users can transfer funds between accounts by deducting money from one account and adding it to another (without a separate transfer option).<br>
+•	Change account name: Users can update the name of an existing account.<br>
+•	Change account currency: Users can change the currency their account supports.<br>
+•	Change account country: Users can change their account’s country if they change their place of residency.<br>
+•	Delete account: Users can delete an existing account by its unique ID.<br>
+Additional requirements: <br>
+•	Engineering algorithms and business rules: the system should include algorithms for calculating transaction fees, interest rates for accounts, and validations for user inputs.<br>
+•	Outputs required – frontend: whenever an account is created, it should appear on the webpage.<br>
+•	Outputs required – frontend II: whenever users try to edit their accounts, changes should be reflected to the webpage.<br>
+•	Outputs required – backend: whenever a GET method is sent to the API (can be done through postman), it should respond with a json file listing the accounts alongside their details.
 
 ## Non-functional Requirements
-### Security 
-### Availability and Reliability 
+### Security
+For our project, we need to make sure all data is sent securely using HTTPS and SSL certificates, and we should turn off insecure connections like HTTP. We’ll use Azure Active Directory for user logins and set permissions so only authorized people can access the app and database. To keep the network safe, we’ll restrict access to specific IP addresses. Sensitive data, like passwords and keys, should be stored securely in Azure Key Vault. Lastly, we’ll protect the app from attacks by using Azure’s DDoS protection and firewalls.
+### Availability and Reliability
+To ensure reliability, the system should have redundancy across multiple regions to avoid single points of failure, with automatic failover tested monthly. Continuous monitoring should detect any issues, with alerts sent to the support team, ensuring a 15-minute response time. Backups must be done daily and stored across regions, with recovery times of 30 minutes or less. The system should aim for minimal failures, ensuring at least 200 hours between them, and quick repairs within 30 minutes. Regular stress tests should verify the system's ability to handle high loads efficiently. 
 ### Recoverability
+For the bank web app, the recoverability requirements are essential for ensuring minimal service disruption and data loss during failures. First, the system should implement frequent automated backups, ideally every 30 minutes, to secure critical data and reduce potential data loss. Second, a Recovery Time Objective (RTO) of under 30 minutes should be established, enabling swift restoration of the system to its last operational state. Third, geographic redundancy is crucial, with key services and data replicated across multiple regions to facilitate quick failover in the event of a local data center failure. Additionally, a comprehensive disaster recovery plan must be maintained, detailing procedures for various failure scenarios, and regularly updated and tested to ensure readiness during incidents. Finally, continuous monitoring tools should be employed to track system health and performance, triggering alerts for immediate corrective actions when failures occur, thereby enhancing the overall system recoverability.
 ### Business Continuity
+As for business continuity requirements, the web app should be able to continue functioning as much as possible when a disaster happens. So, to achieve that, a copy of accounts’ data (PostgreSQL database) should be stored in multiple datacenters across the region; mainly far away from users, for backup. Additionally, the application should utilize redundant systems, including load balancers and failover servers, to automatically reroute traffic to functional components if any part of the system fails. Regular disaster recovery drills should be conducted to test the effectiveness of the recovery plan and ensure that personnel are familiar with their roles during a disaster. A clear communication plan must be established to inform users of the status of the service during a disaster, including ongoing issues, expected recovery times, and alternative methods for accessing critical services. Finally, establishing service level agreements (SLAs) with clear uptime and recovery time objectives will help manage customer expectations and reinforce trust with users.
 ### Cost management
+We can consider utilizing Azure's Business Critical database tier, which offers top-tier failure resilience by maintaining multiple isolated replicas. This option comes with a cost of approximately 790€ per month, based on a yearly commitment and 10GB of storage. However, by exploring **Reserved Instances**, which offer discounts for 1-year or 3-year commitments, we could potentially reduce this monthly cost.<br>
+
+PostgreSQL Database: This is likely our primary choice, offering a cost-effective solution at around 140€ per month for 10GB of storage in Spain. It aligns well with our needs, making it a practical option. Additionally, leveraging **auto-scaling** features can help ensure that we are not over-provisioning resources, reducing costs during periods of lower demand. <br>
+
+Azure Application Insights: While this service may be free up to 1,000 API calls, it charges 0.009€ for each additional request. Given that we expect around 7,000 daily API calls (one per bank member), the estimated daily cost would be $0.06€. To further optimize, we can consider **batching API requests** or adjusting polling intervals to minimize the number of API calls, potentially reducing this cost. Also, adjusting the **data retention period** for logs in Application Insights could lower storage costs by retaining data only as long as necessary. <br>
+
+For overall cost management, we can implement **cost alerts and budgeting tools** through Azure’s cost management features, ensuring we’re notified of any unexpected spending spikes. We should also explore the pricing differences between Azure regions, as selecting a **less expensive region** could yield further savings.<br><br>
+
+Overall Estimated Cost Per Day: 4.7€<br>
+Overall Estimated Cost Per Month: 140€ (potential for further savings through cost optimization)<br><br>
 ### System maintenance and support
+To ensure the bank web app operates smoothly, several system maintenance and support requirements must be implemented. First, regular software updates should be scheduled to apply security patches and performance improvements without disrupting user access. Second, a monitoring system must be in place to track performance metrics, error logs, and system health, enabling quick detection and resolution of issues. Third, user support should be provided through a dedicated help desk or support ticketing system to address customer inquiries and technical problems promptly. Fourth, documentation for system architecture, APIs, and user procedures should be maintained and updated regularly to assist developers and users. Lastly, a disaster recovery and incident response plan should be established, outlining steps to restore services and maintain data integrity during unexpected outages or failures.
 
 ## Software Modelling 
 ### Use Case and Sequential Model
