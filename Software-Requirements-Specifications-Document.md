@@ -90,6 +90,11 @@ To ensure the bank web app operates smoothly, several system maintenance and sup
 <br>
 We can create a Countries table (Country_Id & Counrty), but it would be redundant at this phase, could be reviewed in upcoming phases. For now, we will only have one table without any relationships.
 ### Data Flow Diagram
-
+![DFD](https://github.com/jafarobeidat/ie-bank-fe-2024/blob/main/Screenshot%202024-10-13%20191418.png)
 ## Software Quality Assurance (SQA) Requirements 
 ### Test plan
+•	The functional testing component is implemented through a series of automated tests that ensure key functionalities are working correctly. For example, the test_get_accounts function confirms that a GET request to the /accounts endpoint returns a 200 OK status, validating that the application retrieves account data properly. Similarly, the test_create_account function tests that valid POST requests to create accounts respond with a 201 Created status, while the test_create_account_missing_fields checks that incomplete requests trigger a 400 Bad Request status. Additional scenarios are covered, such as testing for 404 errors when accessing nonexistent paths, ensuring robustness in the application's response to user actions.<br><br>
+
+•	Unit testing is employed to verify the integrity of individual components, particularly the Account model. The test_create_account function ensures that when a new account is instantiated, all fields—such as name, currency, and country—are correctly initialized. Assertions within this test check that the account_number is generated, the balance starts at zero, and the status defaults to "Active." This rigorous examination of each field not only confirms the correctness of the model's logic but also helps catch potential issues early in the development process, fostering greater reliability and maintainability in the overall application.<br><br>
+
+•	User Acceptance Testing (UAT) phase in my project is designed to involve real users who will interact with the application in an environment that mirrors production. During this phase, users will execute tasks such as creating accounts and making transactions. The tests will assess whether the application meets their needs and expectations. Any discrepancies identified during this phase, such as unexpected behaviors or missing functionalities, will be documented for resolution prior to the application’s deployment. This approach not only validates the application's usability but also ensures that it aligns with user requirements, ultimately enhancing user satisfaction upon release.
