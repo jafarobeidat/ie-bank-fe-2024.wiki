@@ -38,25 +38,26 @@ Deployment is moving the runnable files/packages into an environment where the p
 The **development**environment uses automated CI/CD pipelines to build, test, and deploy code, utilizing Azure App Service and PostgreSQL for a fully integrated setup. Once stable, the code is deployed to **UAT**, where stakeholders perform user acceptance testing in a production-like environment. Each stage ensures quality and stability, with continuous monitoring and error tracking using Application Insights.
 
 ## Functional Requirements 
-•	Create account: Users can open the web app, click on the “Create Account” button, and enter the account details: (a) name, (b) currency, and (c) country (newly added).<br>
-•	Retrieve all accounts: Users can retrieve a list of all accounts, including their details (account number, status, country, etc.).<br>
-•	Retrieve account by ID: Users can retrieve the details of a specific account using the account number.<br>
-•	Check currency support: Users can check which currencies each account supports (e.g., Euro, USD) on the webpage.<br>
-•	Account Balance Inquiry: Users can check the current balance of an account.<br>
-•	Check account status: Users can check the current status (active/inactive) of an account (available on the webpage).<br>
-•	Make deposits: Users can deposit funds into an account, which increases the account balance.<br>
-•	Withdraw funds: Users can withdraw funds from an account, which decreases the account balance.<br>
-•	Make transfers: Users can transfer funds between accounts by deducting money from one account and adding it to another (without a separate transfer option).<br>
-•	Change account name: Users can update the name of an existing account.<br>
-•	Change account currency: Users can change the currency their account supports.<br>
-•	Change account country: Users can change their account’s country if they change their place of residency.<br>
-•	Delete account: Users can delete an existing account by its unique ID.<br>
-Additional requirements: <br>
-•	Engineering algorithms and business rules: the system should include algorithms for calculating transaction fees, interest rates for accounts, and validations for user inputs.<br>
-•	Outputs required – frontend: whenever an account is created, it should appear on the webpage.<br>
-•	Outputs required – frontend II: whenever users try to edit their accounts, changes should be reflected to the webpage.<br>
-•	Outputs required – backend: whenever a GET method is sent to the API (can be done through postman), it should respond with a json file listing the accounts alongside their details.
-
+1. Create Account: Users can create an account by providing their name, selecting a currency, and choosing a country from a dropdown list. The new * * 2. account appears on the webpage immediately after successful submission.<br>
+Error Handling on Account Creation: An error message is displayed if the account creation form is incomplete or if invalid currency details are provided.<br>
+3. Retrieve All Accounts: Users can retrieve and view a list of all accounts, including details like account number, status, country, and balance, using an API GET request that updates the frontend dynamically.<br>
+4. Retrieve Account by ID: Users can search for an account using the account number, with the backend sending the requested details through a GET API call, which then populates the webpage with real-time information.<br>
+5. Check Currency Support: Users can check the supported currencies (e.g., USD, Euro) for each account directly from the webpage. The data is pulled from the backend using an API request.<br>
+6. Account Balance Inquiry: Users can check their current balance, which is dynamically displayed and updated on the webpage through a backend API call.<bt>
+7. Check Account Status: Users can check if their account is active or inactive, with the status visibly updated on the frontend through real-time data from the API.<br>
+8. Make Deposits: Users can deposit funds into an account, with the backend updating the balance, which is reflected instantly on the webpage.<br>
+9. Withdraw Funds: Users can withdraw funds, decreasing the account balance. A POST request updates the backend, and the new balance is shown on the webpage.<br>
+10. Make Transfers Between Accounts: Users can transfer funds between two accounts, with one account’s balance decreasing and the other increasing in real time after the transfer, all in a single step.<br>
+11. Edit Account Name: Users can edit their account’s name. A PUT request is sent to the backend to update the account, and changes are reflected immediately on the frontend.<br>
+12. Change Account Currency: Users can change the currency supported by their account. The backend validates the currency, and updates are reflected on the webpage.<br>
+13. Update Account Country: Users can update their account’s country of registration through a dropdown menu. The change is updated in the backend via a PUT request and reflected on the webpage.<br>
+14. Delete Account: Users can delete an account using its unique ID. A DELETE request removes the account from the database, and the webpage updates to reflect the deletion.<br>
+15. Display Account Activity (Log): Users can view their account activity, such as deposits, withdrawals, and transfers, which is retrieved via API requests and displayed on the webpage.<br>
+16. Account Search: Users can search for specific accounts by name, country, or account number, with the filtered results displayed on the Accounts page.<br>
+17. Real-time Balance Update After Transactions: Any deposit, withdrawal, or transfer made by the user immediately updates the balance in real time on the frontend.<br>
+18. Form Validation: When users fill out forms to create or update accounts, the system automatically validates fields like currency, country, and name, ensuring accurate inputs.<br>
+19. Multiple Account Management: Users can manage multiple accounts simultaneously by viewing, updating, or deleting them from the same Accounts page. 20. The API ensures that each action is specific to the chosen account.<br>
+Automated Infrastructure Deployment: The system uses Bicep files and parameter configurations to automate infrastructure provisioning for Development and UAT environments, scaling App Services and PostgreSQL servers based on traffic and load. Each deployment stage is isolated and managed with proper environment configurations.
 ## Non-functional Requirements
 ### Security
 For our project, we need to make sure all data is sent securely using HTTPS and SSL certificates, and we should turn off insecure connections like HTTP. We’ll use Azure Active Directory for user logins and set permissions so only authorized people can access the app and database. To keep the network safe, we’ll restrict access to specific IP addresses. Sensitive data, like passwords and keys, should be stored securely in Azure Key Vault. Lastly, we’ll protect the app from attacks by using Azure’s DDoS protection and firewalls.
