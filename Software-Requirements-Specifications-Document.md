@@ -56,7 +56,8 @@ Error Handling on Account Creation: An error message is displayed if the account
 16. Account Search: Users can search for specific accounts by name, country, or account number, with the filtered results displayed on the Accounts page.<br>
 17. Real-time Balance Update After Transactions: Any deposit, withdrawal, or transfer made by the user immediately updates the balance in real time on the frontend.<br>
 18. Form Validation: When users fill out forms to create or update accounts, the system automatically validates fields like currency, country, and name, ensuring accurate inputs.<br>
-19. Multiple Account Management: Users can manage multiple accounts simultaneously by viewing, updating, or deleting them from the same Accounts page. 20. The API ensures that each action is specific to the chosen account.<br>
+19. Multiple Account Management: Users can manage multiple accounts simultaneously by viewing, updating, or deleting them from the same Accounts page.<br>
+20. The API ensures that each action is specific to the chosen account.
 Automated Infrastructure Deployment: The system uses Bicep files and parameter configurations to automate infrastructure provisioning for Development and UAT environments, scaling App Services and PostgreSQL servers based on traffic and load. Each deployment stage is isolated and managed with proper environment configurations.
 ## Non-functional Requirements
 ### Security
