@@ -35,7 +35,7 @@ The release strategy follows a structured approach across the three environments
 
 Deployment is moving the runnable files/packages into an environment where the public can see/make use of. The deployment to both the **development **and the **UAT** environments was automated using GitHub actions which utilize workflows, these are like pipelines and are defined by one or more jobs, defined by one or more steps (which are run in order). Runners are machines that execute jobs in a GitHub Actions Workflow, they run the workflows (not code) when they’re triggered. 
 
-The **development **environment uses automated CI/CD pipelines to build, test, and deploy code, utilizing Azure App Service and PostgreSQL for a fully integrated setup. Once stable, the code is deployed to **UAT**, where stakeholders perform user acceptance testing in a production-like environment. Each stage ensures quality and stability, with continuous monitoring and error tracking using Application Insights.
+The **development**environment uses automated CI/CD pipelines to build, test, and deploy code, utilizing Azure App Service and PostgreSQL for a fully integrated setup. Once stable, the code is deployed to **UAT**, where stakeholders perform user acceptance testing in a production-like environment. Each stage ensures quality and stability, with continuous monitoring and error tracking using Application Insights.
 
 ## Functional Requirements 
 •	Create account: Users can open the web app, click on the “Create Account” button, and enter the account details: (a) name, (b) currency, and (c) country (newly added).<br>
